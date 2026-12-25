@@ -1,0 +1,225 @@
+<!doctype html>
+<!-- EMBED_LICENSE -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Step through CPU workers in llama.cpp. See how a shared scratch buffer changed a training loss, or inspect query heads in Flash Attention."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230b1017' width='32' height='32' rx='6'/%3E%3Cpath d='M5 8h15M5 16h9M5 24h22' stroke='%235fe1c8' stroke-width='4'/%3E%3Cpath d='M23 8h4M17 16h10' stroke='%23ffc575' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <title>CPU Worker Replay · llama.cpp</title>
+    <style>
+      /* EMBED_CSS */
+    </style>
+  </head>
+  <body>
+    <main>
+      <noscript>Enable JavaScript to replay these local recordings. No internet connection is required.</noscript>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M2 6h19M2 13h12M2 20h24M2 27h17" stroke="#5fe1c8" stroke-width="4" />
+            <path d="M24 6h6M17 13h13M22 27h8" stroke="#ffc575" stroke-width="4" /></svg
+          >LLAMA.CPP
+          <a
+            href="https://github.com/ggml-org/llama.cpp/issues/35870"
+            target="_blank"
+            rel="noopener noreferrer"
+            >#35870</a
+          ><span class="divider"></span
+          ><a
+            href="https://github.com/JustAnotherShawn/cpu-worker-replay"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Source &amp; capture guide ↗</a
+          >
+        </div>
+        <div class="group">
+          <select id="capture" aria-label="Recorded capture">
+            <option>Capture A · M5</option>
+            <option>Capture B · M5</option></select
+          ><button id="open" title="Open workers.json from this computer">Open trace</button
+          ><input id="file" type="file" accept=".json" hidden /><button
+            id="save"
+            title="Save a copy of this entire capture"
+          >
+            Save JSON
+          </button>
+        </div>
+      </header>
+      <p id="error" role="alert"></p>
+      <div class="line title">
+        <div>
+          <h1>CPU Worker Replay</h1>
+          <p id="subtitle">One CPU operation, replayed from recorded events.</p>
+        </div>
+        <div id="task" class="tabrow"><button>Cross-entropy</button><button>Flash Attention</button></div>
+      </div>
+      <div class="filters">
+        <div>
+          <div class="label">Build</div>
+          <div id="build" class="tabrow">
+            <button>Stock</button><button>Submitted v1</button><button>Corrected</button>
+          </div>
+        </div>
+        <div>
+          <div class="label">Workers</div>
+          <div id="workers" class="tabrow"><button>4</button><button>8</button></div>
+        </div>
+        <div id="samples">
+          <label for="sample">Recorded result</label
+          ><select id="sample"></select>
+        </div>
+        <div id="depths" hidden>
+          <label for="depth">KV rows</label
+          ><select id="depth">
+            <option>512</option>
+            <option selected value="4096">4,096</option>
+            <option value="8192">8,192</option>
+          </select>
+        </div>
+        <div class="grow"></div>
+        <div class="mono muted" id="trial"></div>
+      </div>
+      <p id="context" class="context"></p>
+      <div id="stats" class="stats"></div>
+      <div class="grid">
+        <section class="panel">
+          <div class="line header">
+            <h2>Worker timeline</h2>
+            <div class="key">
+              <span style="--c: var(--teal)">Compute</span><span style="--c: #fff">Write</span
+              ><span style="--c: var(--orange)">Barrier</span
+              ><span style="--c: var(--blue)">After barrier</span>
+            </div>
+          </div>
+          <div id="axis"></div>
+          <div id="lanes"></div>
+          <div class="playback">
+            <button id="play" title="Play or pause">▶ Play</button
+            ><button id="start" aria-label="Rewind" title="Rewind">↺</button
+            ><button id="back" aria-label="Previous event" title="Previous event">❮</button
+            ><button id="next" aria-label="Next event" title="Next event">❯</button>
+            <input
+              type="range"
+              id="seek"
+              aria-label="Trace time"
+              min="0"
+              max="10000"
+              step="1"
+              value="10000"
+            /><output id="clock"></output
+            ><select id="pace" aria-label="Playback duration">
+              <option value="4">4 sec</option>
+              <option value="10" selected>10 sec</option>
+              <option value="25">25 sec</option>
+            </select>
+          </div>
+          <p class="note">
+            Select a worker to inspect its data. The arrows step between recorded events. Use the slider to
+            scrub the timeline.
+          </p>
+        </section>
+        <aside class="panel" id="detail">
+          <div class="line">
+            <h2 id="who"></h2>
+            <small id="rowrange" class="mono"></small>
+          </div>
+          <div id="readout"></div>
+          <div id="inspect"></div>
+          <div class="insight" id="why"></div>
+        </aside>
+      </div>
+      <section class="panel">
+        <div class="line header">
+          <h2 id="memtitle">Workspace</h2>
+          <div class="controls" id="memcontrols" hidden>
+            <label for="head">Query head</label
+            ><select id="head"></select
+            ><label for="block">Modelled line</label
+            ><select id="block">
+              <option value="64">64 B</option>
+              <option value="128">128 B</option>
+            </select>
+          </div>
+        </div>
+        <div id="memory"></div>
+        <div id="slots"></div>
+        <p id="explain"></p>
+      </section>
+      <details>
+        <summary>Reading the trace and its limits</summary>
+        <p>
+          <b>Stock</b> is the unmodified b13368 CPU build. <b>Submitted v1</b> is the original patch from
+          KonstantinUsanov and the Gehtsoft team. <b>Corrected</b> uses the separate layout correction from
+          <a
+            href="https://github.com/JustAnotherShawn/community-patches/tree/main/llama.cpp/35870"
+            target="_blank"
+            rel="noopener noreferrer"
+            >the worker investigation</a
+          >. The authors subsequently fixed the overlap in
+          <a
+            href="https://github.com/ggml-org/llama.cpp/issues/35870"
+            target="_blank"
+            rel="noopener noreferrer"
+            >v2</a
+          >. These recordings predate v2.
+        </p>
+        <p>
+          Times are wall-clock samples around code in one CPU operator. Teal covers row or head processing.
+          A vertical marker shows each write interval with a minimum display width. Workspace markers
+          brighten once that worker has finished its write. Coral flags a subtotal whose final value
+          differed. Blank space is outside the recorded intervals. A worker ID is a thread-pool index,
+          independent of core placement.
+        </p>
+        <p>
+          Amber spans entry to return from the operation’s barrier, including any scheduling delays. The
+          blue interval includes the reduction on participating workers. An interval can be too short for
+          the clock to resolve. Pausing changes the cursor, while final results and retained values always
+          describe the completed operation.
+        </p>
+        <p>
+          The loss graph uses 64 examples, 128 equal logits and one-hot labels. Each worker uses 512 bytes
+          for scratch. We recorded the subtotal before its store and inspected the slot again after the
+          graph returned. The exact moment of an overwrite is unknown. The two captures keep the first pass
+          and first failure observed per configuration, where available.
+        </p>
+        <p>
+          Flash Attention uses synthetic data with 16 query heads, 8 key/value heads and width 128. It shows
+          the median-duration trace of nine calls after two warmups. Addresses are relative to a
+          128-byte-aligned workspace. Line intersections are arithmetic models. No hardware cache transfers
+          or stalls were measured. Instrumentation and system load affect these timings. Use separate runs
+          for speed comparisons.
+        </p>
+        <p>
+          Captures A and B are separate M5 runs on b13368. Other builds overlapped part of session A. Use B
+          to explore a quieter run. Loading a local workers.json replaces neither embedded capture.
+          Processing stays in this tab.
+        </p>
+      </details>
+      <footer class="line">
+        <span>CPU · llama.cpp b13368 · 7b923e6</span
+        ><span>Trace data stays in this tab · JustAnotherShawn</span>
+      </footer>
+      <script id="a" type="application/json">
+        "CAPTURE_A"
+      </script>
+      <script id="b" type="application/json">
+        "CAPTURE_B"
+      </script>
+      <script>
+        /* EMBED_JS */
+      </script>
+    </main>
+  </body>
+</html>

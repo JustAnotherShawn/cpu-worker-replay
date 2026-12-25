@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 350" width="1040" height="350" role="img"><title>Capture A · 8 CPU workers</title><desc>Elapsed time from recording A. The subtotal from worker 2 was lost.</desc>
+<rect x="0.0" y="0.0" width="1040.0" height="350.0" rx="14" fill="#0b111b" />
+<text x="30" y="36" font-family="monospace" font-size="15" font-weight="650" fill="#64e4c9">CPU WORKER REPLAY   /   CAPTURE A</text>
+<text x="30" y="76" font-family="system-ui,sans-serif" font-size="30" font-weight="650" fill="#ecf5ff">Where did the subtotal go?</text>
+<text x="31" y="110" font-family="monospace" font-size="14" font-weight="500" fill="#b3c9cd">0 μs</text>
+<text x="602" y="110" font-family="monospace" font-size="14" font-weight="500" fill="#b3c9cd">13.17 μs</text>
+<text x="32" y="137" font-family="monospace" font-size="15" font-weight="500" fill="#ecf5ff">W0</text>
+<rect x="78.0" y="124.0" width="590.0" height="16.0" rx="3" fill="#192634" />
+<rect x="78.0" y="124.0" width="145.6" height="16.0" rx="3" fill="#64e4c9" />
+<rect x="223.6" y="124.0" width="442.5" height="16.0" rx="3" fill="#604d30" />
+<rect x="222.1" y="122.0" width="4.0" height="20.0" rx="1" fill="#ecf5ff" />
+<text x="32" y="163" font-family="monospace" font-size="15" font-weight="500" fill="#ecf5ff">W1</text>
+<rect x="78.0" y="150.0" width="590.0" height="16.0" rx="3" fill="#192634" />
+<rect x="79.9" y="150.0" width="145.6" height="16.0" rx="3" fill="#64e4c9" />
+<rect x="225.5" y="150.0" width="440.6" height="16.0" rx="3" fill="#604d30" />
+<rect x="224.0" y="148.0" width="4.0" height="20.0" rx="1" fill="#ecf5ff" />
+<text x="32" y="189" font-family="monospace" font-size="15" font-weight="500" fill="#ff9b87">W2</text>
+<rect x="78.0" y="176.0" width="590.0" height="16.0" rx="3" fill="#192634" />
+<rect x="79.9" y="176.0" width="136.3" height="16.0" rx="3" fill="#64e4c9" />
+<rect x="216.1" y="176.0" width="448.1" height="16.0" rx="3" fill="#604d30" />
+<rect x="214.6" y="174.0" width="4.0" height="20.0" rx="1" fill="#ff9b87" />
+<text x="32" y="215" font-family="monospace" font-size="15" font-weight="500" fill="#ecf5ff">W3</text>
+<rect x="78.0" y="202.0" width="590.0" height="16.0" rx="3" fill="#192634" />
+<rect x="96.7" y="202.0" width="248.3" height="16.0" rx="3" fill="#64e4c9" />
+<rect x="345.0" y="202.0" width="319.3" height="16.0" rx="3" fill="#604d30" />
+<rect x="343.5" y="200.0" width="4.0" height="20.0" rx="1" fill="#ecf5ff" />
+<text x="32" y="241" font-family="monospace" font-size="15" font-weight="500" fill="#ecf5ff">W4</text>
+<rect x="78.0" y="228.0" width="590.0" height="16.0" rx="3" fill="#192634" />
+<rect x="96.7" y="228.0" width="250.2" height="16.0" rx="3" fill="#64e4c9" />
+<rect x="346.9" y="228.0" width="317.4" height="16.0" rx="3" fill="#604d30" />
+<rect x="345.4" y="226.0" width="4.0" height="20.0" rx="1" fill="#ecf5ff" />
+<text x="32" y="267" font-family="monospace" font-size="15" font-weight="500" fill="#ecf5ff">W5</text>
+<rect x="78.0" y="254.0" width="590.0" height="16.0" rx="3" fill="#192634" />
+<rect x="96.7" y="254.0" width="246.4" height="16.0" rx="3" fill="#64e4c9" />
+<rect x="343.1" y="254.0" width="321.1" height="16.0" rx="3" fill="#604d30" />
+<rect x="341.6" y="252.0" width="4.0" height="20.0" rx="1" fill="#ecf5ff" />
+<text x="32" y="293" font-family="monospace" font-size="15" font-weight="500" fill="#ecf5ff">W6</text>
+<rect x="78.0" y="280.0" width="590.0" height="16.0" rx="3" fill="#192634" />
+<rect x="165.7" y="280.0" width="233.4" height="16.0" rx="3" fill="#64e4c9" />
+<rect x="399.1" y="280.0" width="267.0" height="16.0" rx="3" fill="#604d30" />
+<rect x="397.6" y="278.0" width="4.0" height="20.0" rx="1" fill="#ecf5ff" />
+<text x="32" y="319" font-family="monospace" font-size="15" font-weight="500" fill="#ecf5ff">W7</text>
+<rect x="78.0" y="306.0" width="590.0" height="16.0" rx="3" fill="#192634" />
+<rect x="438.4" y="306.0" width="214.7" height="16.0" rx="3" fill="#64e4c9" />
+<rect x="653.0" y="306.0" width="9.4" height="16.0" rx="3" fill="#604d30" />
+<rect x="651.5" y="304.0" width="4.0" height="20.0" rx="1" fill="#ecf5ff" />
+<rect x="700.0" y="25.0" width="312.0" height="300.0" rx="10" fill="#152130" />
+<text x="724" y="58" font-family="monospace" font-size="15" font-weight="500" fill="#ff9b87">W2    /    SLOT AT BYTE 128</text>
+<text x="724" y="98" font-family="monospace" font-size="15" font-weight="500" fill="#b3c9cd">Before write</text>
+<text x="724" y="130" font-family="monospace" font-size="26" font-weight="500" fill="#ecf5ff">−38.81624</text>
+<text x="724" y="170" font-family="monospace" font-size="15" font-weight="500" fill="#b3c9cd">After the graph finished</text>
+<text x="724" y="202" font-family="monospace" font-size="26" font-weight="500" fill="#ff9b87">0.00000</text>
+<rect x="726.0" y="225.0" width="11.0" height="11.0" rx="3" fill="#64e4c9" />
+<text x="751" y="236" font-family="monospace" font-size="15" font-weight="500" fill="#b3c9cd">Computation</text>
+<rect x="726.0" y="251.0" width="11.0" height="11.0" rx="3" fill="#d4a65f" />
+<text x="751" y="262" font-family="monospace" font-size="15" font-weight="500" fill="#b3c9cd">Waiting at barrier</text>
+<rect x="726.0" y="277.0" width="11.0" height="11.0" rx="3" fill="#ecf5ff" />
+<text x="751" y="288" font-family="monospace" font-size="15" font-weight="500" fill="#b3c9cd">Subtotal write</text>
+</svg>
